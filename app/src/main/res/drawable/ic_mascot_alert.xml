@@ -1,0 +1,71 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Left hanging arm -->
+    <path
+        android:pathData="M34,62 Q22,68 20,82"
+        android:strokeColor="#8781FF"
+        android:strokeLineCap="round"
+        android:strokeWidth="10" />
+    <!-- Right raised warning arm -->
+    <path
+        android:pathData="M84,56 Q98,52 102,36"
+        android:strokeColor="#8781FF"
+        android:strokeLineCap="round"
+        android:strokeWidth="10" />
+    <!-- Left leg -->
+    <path
+        android:fillColor="#8781FF"
+        android:pathData="M45,86 L54,86 L54,104 C54,107 51,109 48,109 L40,109 C37,109 36,105 39,103 L45,98 Z" />
+    <!-- Right leg -->
+    <path
+        android:fillColor="#8781FF"
+        android:pathData="M66,86 L75,86 L75,98 L81,103 C84,105 83,109 80,109 L72,109 C69,109 66,107 66,104 Z" />
+    <!-- Fluffy cloud body -->
+    <path
+        android:fillColor="#8781FF"
+        android:pathData="M60,16 C69,16 76,22 78,29 C87,28 95,36 95,46 C95,52 92,57 88,60 C92,66 91,75 85,81 C80,87 72,88 66,86 C62,90 56,90 52,86 C45,89 35,85 32,77 C25,74 23,64 28,57 C24,50 26,40 33,35 C35,26 44,21 51,24 C53,19 56,16 60,16 Z" />
+    <!-- Eyes -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M51,50 m-6.5,0 a6.5,6.5 0 1,0 13,0 a6.5,6.5 0 1,0 -13,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M69,50 m-6.5,0 a6.5,6.5 0 1,0 13,0 a6.5,6.5 0 1,0 -13,0" />
+    <!-- Pupils -->
+    <path
+        android:fillColor="#222234"
+        android:pathData="M52,51 m-2.8,0 a2.8,2.8 0 1,0 5.6,0 a2.8,2.8 0 1,0 -5.6,0" />
+    <path
+        android:fillColor="#222234"
+        android:pathData="M68,51 m-2.8,0 a2.8,2.8 0 1,0 5.6,0 a2.8,2.8 0 1,0 -5.6,0" />
+    <!-- Angry eyebrows -->
+    <path
+        android:pathData="M44,41 L57,46"
+        android:strokeColor="#5A52CC"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.5" />
+    <path
+        android:pathData="M76,41 L63,46"
+        android:strokeColor="#5A52CC"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.5" />
+    <!-- Frown -->
+    <path
+        android:pathData="M51,67 Q60,59 69,67"
+        android:strokeColor="#222234"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.6" />
+    <!-- White circular exclamation badge -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M84,84 m-15,0 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0" />
+    <path
+        android:fillColor="#222234"
+        android:pathData="M82,75 L86,75 L85.5,87 L82.5,87 Z" />
+    <path
+        android:fillColor="#222234"
+        android:pathData="M84,92 m-2.3,0 a2.3,2.3 0 1,0 4.6,0 a2.3,2.3 0 1,0 -4.6,0" />
+</vector>

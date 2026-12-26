@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Screen Distance</string>
+    <string name="notification_channel_name">Screen Distance Monitoring</string>
+    <string name="notification_channel_desc">Shows live screen distance protection status while monitoring is active</string>
+    <string name="alert_too_close_title">Too close!</string>
+    <string name="alert_too_close_subtitle">Please move away from the screen</string>
+    <string name="alert_action_settings">Settings</string>
+    <string name="alert_action_ok">OK</string>
+</resources>
