@@ -1,6 +1,6 @@
-# Screen Distance (Android Native)
+# ViewSafe — Screen Distance Guard (Android Native)
 
-A native Android clone of iOS **Screen Distance** and the **Screen Distance** companion app, built with **Kotlin**, **Jetpack Compose (Material 3)**, **CameraX**, **Google ML Kit Face Detection**, **Room**, **DataStore**, and **WorkManager**.
+An original native Android eye-distance protection app inspired by iOS Screen Distance, built with **Kotlin**, **Jetpack Compose (Material 3)**, **CameraX**, **Google ML Kit Face Detection**, **Room**, **DataStore**, and **WorkManager**.
 
 All face and distance calculations run **100% on-device** with zero network permissions or data uploads.
 
@@ -10,14 +10,14 @@ Download and install directly on your Android phone (built automatically by GitH
 - **Release Page:** https://github.com/nilezt/Screen-Distance/releases/tag/latest-debug
 
 ## Key Features
-- **Live Eye-to-Screen Distance Estimation**: Uses front-camera Camera2 optical intrinsics (focal length & sensor physical dimensions) + on-device ML Kit eye landmarks (inter-pupillary distance with face-width fallback) + median/EMA smoothing and 1-tap 30cm calibration.
-- **System-Wide "Too close!" Floating Reminder**: Background foreground service (`DistanceMonitorService`) with screen-off auto-pause and a dark floating `SYSTEM_ALERT_WINDOW` popup card featuring the animated purple cloud mascot, configurable threshold (`20–60cm`, default `30cm`), alert cooldown (`20 sec`), popup duration (`3 sec` / `Until moved away`), vibration, and sound alerts.
-- **5-Tab Interface**:
-  1. **Eye Test (`Self-Check`)**: Unlocked interactive **Amsler Grid**, **Dry Eye Test** (blink stopwatch + symptom check), and **Eye Fatigue** check.
-  2. **Stats (`In-Depth Stats`)**: Total monitoring time, Eye Health Score (`0–100 pts`), week-over-week trend comparison, interactive **30-Day Warning Heatmap**, and **30-Day Warning Trend** chart.
-  3. **Home (`Screen Distance`)**: Live distance readout (`cm`), monitoring switch, reactive cloud mascot, and Today's Record (Alerts, Avg. Distance, Monitoring time).
-  4. **Health (`Eye Health`)**: Interactive **20-20-20 Rule Timer**, guided eye relaxation exercises, and ergonomic viewing distance guide.
-  5. **Settings**: Alert Distance, Alert Cooldown, 30cm Camera Calibration, Popup Duration, Vibration & Sound toggles, Monitoring Schedule (days & hours), Night Mode quiet hours, and permission controls.
+- **Live Eye-to-Screen Distance Gauge**: Circular optical distance arc meter using front-camera Camera2 intrinsics + on-device ML Kit eye landmarks (with face-width fallback), median/EMA smoothing, and 1-tap 30cm calibration.
+- **System-Wide Floating Distance Reminder**: Background foreground service (`DistanceMonitorService`) with screen-off auto-pause and a Midnight-Teal `SYSTEM_ALERT_WINDOW` overlay card featuring a live target-distance bar, configurable threshold (`20–60cm`, default `30cm`), cooldown (`20 sec`), popup duration (`3 sec` / `Until moved away`), haptic vibration, and optional audio chime.
+- **5-Tab Ocean Teal Interface**:
+  1. **Guard**: Live circular distance gauge (`cm`), guard toggle, and asymmetric bento daily summary.
+  2. **Insights**: Midnight-Teal KPI strip (Health Score, Guard Time, 30d Alerts), weekly comparison, interactive **30-Day Alert Calendar** (Teal → Gold → Coral heatmap), and trend curve.
+  3. **Check**: Offline **Amsler Grid Check**, **Dry Eye Comfort Test**, and **Digital Strain Index**.
+  4. **Care**: Interactive **20-20-20 Rule Timer**, guided eye relaxation exercises, and ergonomic viewing distance reference.
+  5. **Prefs**: Safe Distance, Cooldown, 30cm Lens Calibration, Popup Duration, Haptics & Chime, Active Hours Schedule, Night Quiet Hours, and permission diagnostics.
 
 ## Opening in Android Studio
 1. Open **Android Studio** (Ladybug 2024.2+ recommended, JDK 17+).

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#EDEBFD</color>
-    <color name="primary_purple">#6C63FF</color>
-    <color name="surface_white">#FFFFFF</color>
+    <color name="ic_launcher_background">#0F8B8D</color>
+    <color name="primary_teal">#0F8B8D</color>
+    <color name="surface_mist">#F7FAF9</color>
 </resources>

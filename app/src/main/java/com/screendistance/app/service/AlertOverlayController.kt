@@ -27,9 +27,8 @@ import com.screendistance.app.MainActivity
 import com.screendistance.app.R
 
 /**
- * Displays the dark rounded "Too close!" floating popup over any app using
- * Android's [WindowManager] system alert overlay (`SYSTEM_ALERT_WINDOW`),
- * closely matching the reference Screen Distance alert UI.
+ * Displays ViewSafe's Midnight-Teal floating reminder card over any app using
+ * Android's [WindowManager] system alert overlay (`SYSTEM_ALERT_WINDOW`).
  */
 class AlertOverlayController(
     private val context: Context,
@@ -54,13 +53,12 @@ class AlertOverlayController(
         if (playSound) triggerChime()
 
         if (!canDrawOverlays()) {
-            // In-app fallback dialog observes MonitoringStateHolder.activeAlert
             return
         }
 
         mainHandler.post {
             if (overlayView != null) {
-                distanceBadgeView?.text = "${distanceCm}cm • Target ${thresholdCm}cm+"
+                distanceBadgeView?.text = "Current: ${distanceCm} cm  •  Target: ${thresholdCm} cm+"
                 scheduleAutoDismiss(popupDurationSec)
                 return@post
             }
@@ -89,7 +87,7 @@ class AlertOverlayController(
 
     fun updateLiveDistance(distanceCm: Int, thresholdCm: Int) {
         mainHandler.post {
-            distanceBadgeView?.text = "${distanceCm}cm • Target ${thresholdCm}cm+"
+            distanceBadgeView?.text = "Current: ${distanceCm} cm  •  Target: ${thresholdCm} cm+"
         }
     }
 
@@ -127,15 +125,14 @@ class AlertOverlayController(
         fun dp(value: Int): Int = (value * density).toInt()
 
         val outerContainer = FrameLayout(context).apply {
-            setPadding(dp(20), dp(12), dp(20), dp(12))
-            clipChildren = false
-            clipToPadding = false
+            setPadding(dp(22), dp(12), dp(22), dp(12))
         }
 
-        // Dark charcoal-navy card matching reference screenshot
+        // Midnight-Teal rounded card with crisp subtle border
         val cardBackground = GradientDrawable().apply {
-            setColor(Color.parseColor("#252536"))
-            cornerRadius = dp(26).toFloat()
+            setColor(Color.parseColor("#102A30"))
+            setStroke(dp(1), Color.parseColor("#24545E"))
+            cornerRadius = dp(28).toFloat()
         }
 
         val card = LinearLayout(context).apply {
@@ -143,59 +140,64 @@ class AlertOverlayController(
             gravity = Gravity.CENTER_HORIZONTAL
             background = cardBackground
             elevation = dp(12).toFloat()
-            setPadding(dp(24), dp(68), dp(24), dp(20))
+            setPadding(dp(24), dp(24), dp(24), dp(22))
         }
 
-        val cardParams = FrameLayout.LayoutParams(
-            FrameLayout.LayoutParams.MATCH_PARENT,
-            FrameLayout.LayoutParams.WRAP_CONTENT
-        ).apply {
-            topMargin = dp(52)
+        val emblemView = ImageView(context).apply {
+            setImageResource(R.drawable.ic_mascot_alert)
         }
 
         val titleView = TextView(context).apply {
             text = context.getString(R.string.alert_too_close_title)
             setTextColor(Color.WHITE)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 23f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 21f)
             typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
             gravity = Gravity.CENTER
+            setPadding(0, dp(12), 0, 0)
         }
 
         val subtitleView = TextView(context).apply {
             text = context.getString(R.string.alert_too_close_subtitle)
-            setTextColor(Color.parseColor("#B6B6C9"))
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+            setTextColor(Color.parseColor("#B5CDD0"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             gravity = Gravity.CENTER
-            setPadding(0, dp(8), 0, dp(10))
+            setPadding(0, dp(6), 0, dp(14))
         }
 
         val badgeBg = GradientDrawable().apply {
-            setColor(Color.parseColor("#35354B"))
-            cornerRadius = dp(16).toFloat()
+            setColor(Color.parseColor("#1A3E46"))
+            cornerRadius = dp(14).toFloat()
         }
         val badgeView = TextView(context).apply {
-            text = "${distanceCm}cm • Target ${thresholdCm}cm+"
-            setTextColor(Color.parseColor("#B7B2FF"))
+            text = "Current: ${distanceCm} cm  •  Target: ${thresholdCm} cm+"
+            setTextColor(Color.parseColor("#8CE5DA"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
             typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             background = badgeBg
-            setPadding(dp(14), dp(5), dp(14), dp(5))
+            gravity = Gravity.CENTER
+            setPadding(dp(16), dp(9), dp(16), dp(9))
         }
         distanceBadgeView = badgeView
 
         val actionsRow = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
-            setPadding(0, dp(22), 0, dp(4))
+            setPadding(0, dp(20), 0, 0)
         }
 
+        val adjustBg = GradientDrawable().apply {
+            setColor(Color.TRANSPARENT)
+            setStroke(dp(1), Color.parseColor("#3E6C73"))
+            cornerRadius = dp(14).toFloat()
+        }
         val settingsBtn = TextView(context).apply {
             text = context.getString(R.string.alert_action_settings)
-            setTextColor(Color.WHITE)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+            setTextColor(Color.parseColor("#D5E9EC"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
             typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
             gravity = Gravity.CENTER
-            setPadding(dp(16), dp(12), dp(16), dp(12))
+            background = adjustBg
+            setPadding(dp(14), dp(12), dp(14), dp(12))
             setOnClickListener {
                 dismiss()
                 onDismissedByUser()
@@ -207,13 +209,18 @@ class AlertOverlayController(
             }
         }
 
+        val okBg = GradientDrawable().apply {
+            setColor(Color.parseColor("#0F8B8D"))
+            cornerRadius = dp(14).toFloat()
+        }
         val okBtn = TextView(context).apply {
             text = context.getString(R.string.alert_action_ok)
             setTextColor(Color.WHITE)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
             typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
             gravity = Gravity.CENTER
-            setPadding(dp(16), dp(12), dp(16), dp(12))
+            background = okBg
+            setPadding(dp(14), dp(12), dp(14), dp(12))
             setOnClickListener {
                 dismiss()
                 onDismissedByUser()
@@ -222,23 +229,26 @@ class AlertOverlayController(
 
         actionsRow.addView(
             settingsBtn,
-            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginEnd = dp(6)
+            }
         )
         actionsRow.addView(
             okBtn,
-            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginStart = dp(6)
+            }
         )
 
+        card.addView(emblemView, LinearLayout.LayoutParams(dp(72), dp(72)))
         card.addView(titleView)
         card.addView(subtitleView)
         card.addView(
             badgeView,
             LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply {
-                topMargin = dp(2)
-            }
+            )
         )
         card.addView(
             actionsRow,
@@ -248,17 +258,13 @@ class AlertOverlayController(
             )
         )
 
-        // Protruding angry purple cloud mascot perched on top of the dark card
-        val mascotView = ImageView(context).apply {
-            setImageResource(R.drawable.ic_mascot_alert)
-            elevation = dp(16).toFloat()
-        }
-        val mascotParams = FrameLayout.LayoutParams(dp(112), dp(112)).apply {
-            gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-        }
-
-        outerContainer.addView(card, cardParams)
-        outerContainer.addView(mascotView, mascotParams)
+        outerContainer.addView(
+            card,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT
+            )
+        )
 
         return outerContainer
     }

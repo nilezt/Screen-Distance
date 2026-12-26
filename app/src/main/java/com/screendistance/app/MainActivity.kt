@@ -14,14 +14,16 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.BarChart
-import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.RemoveRedEye
-import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -64,12 +66,13 @@ private data class BottomNavTab(
     val icon: ImageVector
 )
 
+// Left-to-right navigation order starting with Guard (Home)
 private val NAV_TABS = listOf(
-    BottomNavTab(0, "Eye Test", Icons.Rounded.RemoveRedEye),
-    BottomNavTab(1, "Stats", Icons.Rounded.BarChart),
-    BottomNavTab(2, "Home", Icons.Rounded.Home),
-    BottomNavTab(3, "Health", Icons.AutoMirrored.Rounded.MenuBook),
-    BottomNavTab(4, "Settings", Icons.Rounded.Settings)
+    BottomNavTab(MainActivity.TAB_HOME, "Guard", Icons.Rounded.Shield),
+    BottomNavTab(MainActivity.TAB_STATS, "Insights", Icons.Rounded.BarChart),
+    BottomNavTab(MainActivity.TAB_EYE_TEST, "Check", Icons.Rounded.RemoveRedEye),
+    BottomNavTab(MainActivity.TAB_HEALTH, "Care", Icons.Rounded.FavoriteBorder),
+    BottomNavTab(MainActivity.TAB_SETTINGS, "Prefs", Icons.Rounded.Tune)
 )
 
 class MainActivity : ComponentActivity() {
@@ -105,9 +108,9 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_OPEN_TAB = "extra_open_tab"
-        const val TAB_EYE_TEST = 0
+        const val TAB_HOME = 0
         const val TAB_STATS = 1
-        const val TAB_HOME = 2
+        const val TAB_EYE_TEST = 2
         const val TAB_HEALTH = 3
         const val TAB_SETTINGS = 4
     }
@@ -146,7 +149,6 @@ private fun ScreenDistanceAppRoot(
     var hasNotification by remember { mutableStateOf(checkNotifications()) }
     var pendingStartAfterCameraGrant by remember { mutableStateOf(false) }
 
-    // Refresh permission status whenever user returns from system settings
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
@@ -209,37 +211,40 @@ private fun ScreenDistanceAppRoot(
     Scaffold(
         containerColor = AppColors.Background,
         bottomBar = {
-            NavigationBar(
-                containerColor = Color.White,
-                tonalElevation = 0.dp
-            ) {
-                NAV_TABS.forEach { tab ->
-                    val selected = selectedTab == tab.index
-                    NavigationBarItem(
-                        selected = selected,
-                        onClick = { onSelectTab(tab.index) },
-                        icon = {
-                            Icon(
-                                imageVector = tab.icon,
-                                contentDescription = tab.label
+            Column {
+                HorizontalDivider(thickness = 0.8.dp, color = AppColors.CardBorder)
+                NavigationBar(
+                    containerColor = Color.White,
+                    tonalElevation = 0.dp
+                ) {
+                    NAV_TABS.forEach { tab ->
+                        val selected = selectedTab == tab.index
+                        NavigationBarItem(
+                            selected = selected,
+                            onClick = { onSelectTab(tab.index) },
+                            icon = {
+                                Icon(
+                                    imageVector = tab.icon,
+                                    contentDescription = tab.label
+                                )
+                            },
+                            label = {
+                                Text(
+                                    text = tab.label,
+                                    fontSize = 11.sp,
+                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                                    maxLines = 1
+                                )
+                            },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = AppColors.PrimaryTeal,
+                                selectedTextColor = AppColors.PrimaryTeal,
+                                indicatorColor = AppColors.SoftAccentPill,
+                                unselectedIconColor = AppColors.TextTertiary,
+                                unselectedTextColor = AppColors.TextTertiary
                             )
-                        },
-                        label = {
-                            Text(
-                                text = tab.label,
-                                fontSize = 11.sp,
-                                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                                maxLines = 1
-                            )
-                        },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = AppColors.PrimaryPurple,
-                            selectedTextColor = AppColors.PrimaryPurple,
-                            indicatorColor = AppColors.SoftLavenderPill,
-                            unselectedIconColor = Color(0xFFC8C8D4),
-                            unselectedTextColor = Color(0xFFC8C8D4)
                         )
-                    )
+                    }
                 }
             }
         }
@@ -251,15 +256,6 @@ private fun ScreenDistanceAppRoot(
                 .padding(innerPadding)
         ) {
             when (selectedTab) {
-                MainActivity.TAB_EYE_TEST -> EyeTestScreen(
-                    recentResults = uiState.eyeTestResults,
-                    todayAlerts = uiState.todayStats.alertCount,
-                    onSaveResult = viewModel::saveEyeTestResult
-                )
-                MainActivity.TAB_STATS -> StatsScreen(
-                    overview = uiState.statsOverview,
-                    onRefresh = viewModel::refreshStats
-                )
                 MainActivity.TAB_HOME -> HomeScreen(
                     uiState = uiState,
                     hasCameraPermission = hasCamera,
@@ -275,6 +271,15 @@ private fun ScreenDistanceAppRoot(
                     onOpenStats = { onSelectTab(MainActivity.TAB_STATS) },
                     onOpenSettings = { onSelectTab(MainActivity.TAB_SETTINGS) },
                     onPreviewAlert = viewModel::previewTooCloseAlert
+                )
+                MainActivity.TAB_STATS -> StatsScreen(
+                    overview = uiState.statsOverview,
+                    onRefresh = viewModel::refreshStats
+                )
+                MainActivity.TAB_EYE_TEST -> EyeTestScreen(
+                    recentResults = uiState.eyeTestResults,
+                    todayAlerts = uiState.todayStats.alertCount,
+                    onSaveResult = viewModel::saveEyeTestResult
                 )
                 MainActivity.TAB_HEALTH -> HealthScreen(
                     alertDistanceCm = uiState.settings.alertDistanceCm
@@ -310,7 +315,6 @@ private fun ScreenDistanceAppRoot(
         }
     }
 
-    // In-app dark "Too close!" popup fallback when system overlay is unavailable or service is stopped
     val activeAlert = uiState.live.activeAlert
     if (activeAlert != null && (!hasOverlay || !uiState.live.isServiceRunning)) {
         TooClosePopupDialog(

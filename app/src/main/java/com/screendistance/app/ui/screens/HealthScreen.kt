@@ -72,8 +72,8 @@ private val EYE_EXERCISES = listOf(
         subtitle = "Look 6 meters (20 ft) away for 20 sec",
         durationSec = 20,
         icon = Icons.Rounded.RemoveRedEye,
-        iconBg = AppColors.DistanceBlueBg,
-        iconTint = AppColors.DistanceBlue,
+        iconBg = AppColors.InfoSkyBg,
+        iconTint = AppColors.InfoSky,
         instructions = "Look away from your phone toward a distant window, tree, or wall at least 6 meters away. Keep your jaw and eyes relaxed while blinking naturally."
     ),
     EyeExercise(
@@ -81,8 +81,8 @@ private val EYE_EXERCISES = listOf(
         subtitle = "10 gentle full blinks to refresh tear film",
         durationSec = 30,
         icon = Icons.Rounded.SelfImprovement,
-        iconBg = AppColors.TimePurpleBg,
-        iconTint = AppColors.PrimaryPurple,
+        iconBg = AppColors.TealIconBg,
+        iconTint = AppColors.PrimaryTeal,
         instructions = "Close your eyes completely, pause 2 seconds, then gently open. Repeat slowly to spread fresh lipid tears across the cornea and relieve dryness."
     ),
     EyeExercise(
@@ -90,8 +90,8 @@ private val EYE_EXERCISES = listOf(
         subtitle = "Train lens accommodation muscles",
         durationSec = 40,
         icon = Icons.Rounded.CenterFocusStrong,
-        iconBg = AppColors.GreenBg,
-        iconTint = AppColors.GreenAccent,
+        iconBg = AppColors.SageBg,
+        iconTint = AppColors.SageAccent,
         instructions = "Hold your thumb ~25cm in front of your face and focus on it for 5 seconds, then shift focus to an object across the room for 5 seconds. Repeat."
     ),
     EyeExercise(
@@ -107,7 +107,6 @@ private val EYE_EXERCISES = listOf(
 
 @Composable
 fun HealthScreen(alertDistanceCm: Int) {
-    // 20-20-20 Rule interactive timer state (20 min work -> 20 sec break)
     var isBreakPhase by remember { mutableStateOf(false) }
     var isTimerRunning by remember { mutableStateOf(false) }
     var remainingSec by remember { mutableIntStateOf(20 * 60) }
@@ -134,14 +133,14 @@ fun HealthScreen(alertDistanceCm: Int) {
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
         Text(
-            text = "Eye Health",
+            text = "Eye Care",
             fontSize = 26.sp,
             fontWeight = FontWeight.Bold,
             color = AppColors.TextPrimary
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = "Daily habits & guided relaxation for strain-free viewing",
+            text = "Rest timers & relaxation habits for strain-free screens",
             fontSize = 14.sp,
             color = AppColors.TextSecondary
         )
@@ -152,7 +151,11 @@ fun HealthScreen(alertDistanceCm: Int) {
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(24.dp),
-            color = if (isBreakPhase) AppColors.GreenCardBg else AppColors.HeroLavender
+            color = if (isBreakPhase) AppColors.SageCardBg else AppColors.HeroTint,
+            border = BorderStroke(
+                1.dp,
+                if (isBreakPhase) AppColors.SageCardBorder else AppColors.PrimaryTeal.copy(alpha = 0.14f)
+            )
         ) {
             Column(
                 modifier = Modifier
@@ -161,12 +164,12 @@ fun HealthScreen(alertDistanceCm: Int) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(12.dp),
                     color = Color.White
                 ) {
                     Text(
                         text = if (isBreakPhase) "Break Time • Look 20 ft Away" else "20-20-20 Rule Timer",
-                        color = if (isBreakPhase) AppColors.GreenAccent else AppColors.PrimaryPurple,
+                        color = if (isBreakPhase) AppColors.SageAccent else AppColors.PrimaryTeal,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
@@ -180,7 +183,7 @@ fun HealthScreen(alertDistanceCm: Int) {
                     CircularProgressIndicator(
                         progress = { progress },
                         modifier = Modifier.size(124.dp),
-                        color = if (isBreakPhase) AppColors.GreenAccent else AppColors.PrimaryPurple,
+                        color = if (isBreakPhase) AppColors.SageAccent else AppColors.PrimaryTeal,
                         trackColor = Color.White,
                         strokeWidth = 9.dp,
                         strokeCap = StrokeCap.Round
@@ -209,7 +212,7 @@ fun HealthScreen(alertDistanceCm: Int) {
                         onClick = { isTimerRunning = !isTimerRunning },
                         shape = RoundedCornerShape(14.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = if (isBreakPhase) AppColors.GreenAccent else AppColors.PrimaryPurple
+                            containerColor = if (isBreakPhase) AppColors.SageAccent else AppColors.PrimaryTeal
                         )
                     ) {
                         Icon(
@@ -228,12 +231,12 @@ fun HealthScreen(alertDistanceCm: Int) {
                             remainingSec = 20 * 60
                         },
                         shape = RoundedCornerShape(14.dp),
-                        border = BorderStroke(1.dp, AppColors.PrimaryPurple.copy(alpha = 0.3f))
+                        border = BorderStroke(1.dp, AppColors.PrimaryTeal.copy(alpha = 0.3f))
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Refresh,
                             contentDescription = "Reset",
-                            tint = AppColors.PrimaryPurple,
+                            tint = AppColors.PrimaryTeal,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -244,11 +247,11 @@ fun HealthScreen(alertDistanceCm: Int) {
                             remainingSec = if (isBreakPhase) 20 else 20 * 60
                         },
                         shape = RoundedCornerShape(14.dp),
-                        border = BorderStroke(1.dp, AppColors.PrimaryPurple.copy(alpha = 0.3f))
+                        border = BorderStroke(1.dp, AppColors.PrimaryTeal.copy(alpha = 0.3f))
                     ) {
                         Text(
                             text = if (isBreakPhase) "Work" else "20s Break",
-                            color = AppColors.PrimaryPurple,
+                            color = AppColors.PrimaryTeal,
                             fontSize = 13.sp
                         )
                     }
@@ -313,11 +316,11 @@ fun HealthScreen(alertDistanceCm: Int) {
                     }
                     Surface(
                         shape = CircleShape,
-                        color = AppColors.HeroLavender
+                        color = AppColors.HeroTint
                     ) {
                         Text(
                             text = "${exercise.durationSec}s",
-                            color = AppColors.PrimaryPurple,
+                            color = AppColors.DeepTeal,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
@@ -329,7 +332,6 @@ fun HealthScreen(alertDistanceCm: Int) {
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // Ergonomic Distance Guide Card
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(20.dp),
@@ -341,12 +343,12 @@ fun HealthScreen(alertDistanceCm: Int) {
                     Icon(
                         imageVector = Icons.Rounded.Straighten,
                         contentDescription = null,
-                        tint = AppColors.PrimaryPurple,
+                        tint = AppColors.PrimaryTeal,
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Healthy Viewing Distance Guide",
+                        text = "Ergonomic Distance Reference",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
                         color = AppColors.TextPrimary
@@ -354,10 +356,10 @@ fun HealthScreen(alertDistanceCm: Int) {
                 }
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = "• Smartphones: 30 – 40 cm (12 – 16 inches) — your current alert threshold is ${alertDistanceCm}cm.\n" +
+                    text = "• Smartphones: 30 – 40 cm (12 – 16 inches) — current alert threshold is ${alertDistanceCm}cm.\n" +
                         "• Tablets & e-Readers: 40 – 50 cm.\n" +
                         "• Ambient Lighting: Match screen brightness to room lighting to minimize pupil fatigue.\n" +
-                        "• Why it matters: Holding a phone closer than 30cm increases accommodative strain and is linked to digital eye fatigue and myopia progression.",
+                        "• Why it matters: Holding a phone closer than 30cm increases accommodative strain and digital eye fatigue.",
                     fontSize = 13.sp,
                     color = AppColors.TextSecondary,
                     lineHeight = 21.sp
@@ -408,7 +410,7 @@ private fun ExerciseTimerDialog(
                     text = if (secondsLeft > 0) "${secondsLeft}s" else "Done!",
                     fontSize = 36.sp,
                     fontWeight = FontWeight.Bold,
-                    color = if (secondsLeft > 0) AppColors.PrimaryPurple else AppColors.GreenAccent,
+                    color = if (secondsLeft > 0) AppColors.PrimaryTeal else AppColors.SageAccent,
                     textAlign = TextAlign.Center
                 )
             }
@@ -416,13 +418,9 @@ private fun ExerciseTimerDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    if (secondsLeft == 0) {
-                        onDismiss()
-                    } else {
-                        running = !running
-                    }
+                    if (secondsLeft == 0) onDismiss() else running = !running
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryPurple)
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryTeal)
             ) {
                 Text(
                     when {

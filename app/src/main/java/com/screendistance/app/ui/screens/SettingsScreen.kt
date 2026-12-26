@@ -105,23 +105,22 @@ fun SettingsScreen(
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
         Text(
-            text = "Settings",
+            text = "Preferences",
             fontSize = 26.sp,
             fontWeight = FontWeight.Bold,
             color = AppColors.TextPrimary
         )
 
-        Spacer(modifier = Modifier.height(22.dp))
+        Spacer(modifier = Modifier.height(20.dp))
 
-        // Section 1: Detection (matching reference screenshot 1)
-        SettingsSectionLabel("Detection")
+        SettingsSectionLabel("Distance Sensing")
         SettingsCardGroup {
             SettingsValueRow(
                 icon = Icons.Rounded.Straighten,
-                iconBg = AppColors.DistanceBlueBg,
-                iconTint = AppColors.DistanceBlue,
-                title = "Alert Distance",
-                value = "${settings.alertDistanceCm}cm",
+                iconBg = AppColors.TealIconBg,
+                iconTint = AppColors.PrimaryTeal,
+                title = "Minimum Safe Distance",
+                value = "${settings.alertDistanceCm} cm",
                 onClick = { showDistanceDialog = true }
             )
             SettingsDivider()
@@ -129,31 +128,30 @@ fun SettingsScreen(
                 icon = Icons.Rounded.Timer,
                 iconBg = AppColors.AmberBg,
                 iconTint = AppColors.AmberAccent,
-                title = "Alert Cooldown",
+                title = "Reminder Cooldown",
                 value = formatCooldown(settings.alertCooldownSec),
                 onClick = { showCooldownDialog = true }
             )
             SettingsDivider()
             SettingsValueRow(
                 icon = Icons.Rounded.Tune,
-                iconBg = AppColors.TimePurpleBg,
-                iconTint = AppColors.PrimaryPurple,
-                title = "Camera Calibration",
-                subtitle = "Fine-tune distance accuracy at 30cm",
+                iconBg = AppColors.InfoSkyBg,
+                iconTint = AppColors.InfoSky,
+                title = "30cm Lens Calibration",
+                subtitle = "Match distance scale to your front camera",
                 value = String.format("%.2fx", settings.calibrationFactor),
                 onClick = { showCalibrationDialog = true }
             )
         }
 
-        Spacer(modifier = Modifier.height(22.dp))
+        Spacer(modifier = Modifier.height(20.dp))
 
-        // Section 2: Alert Method (matching reference screenshot 1)
-        SettingsSectionLabel("Alert Method")
+        SettingsSectionLabel("Reminder Behavior")
         SettingsCardGroup {
             SettingsValueRow(
                 icon = Icons.Rounded.Timer,
-                iconBg = AppColors.TimePurpleBg,
-                iconTint = AppColors.PrimaryPurple,
+                iconBg = AppColors.TealIconBg,
+                iconTint = AppColors.PrimaryTeal,
                 title = "Popup Duration",
                 value = formatPopupDuration(settings.popupDurationSec),
                 onClick = { showDurationDialog = true }
@@ -161,34 +159,33 @@ fun SettingsScreen(
             SettingsDivider()
             SettingsToggleRow(
                 icon = Icons.Rounded.Vibration,
-                iconBg = AppColors.AlertRedBg,
-                iconTint = AppColors.AlertRed,
-                title = "Vibration Alert",
+                iconBg = AppColors.AlertCoralBg,
+                iconTint = AppColors.AlertCoral,
+                title = "Haptic Vibration",
                 checked = settings.vibrationAlertEnabled,
                 onCheckedChange = onVibrationChange
             )
             SettingsDivider()
             SettingsToggleRow(
                 icon = Icons.AutoMirrored.Rounded.VolumeUp,
-                iconBg = AppColors.GreenBg,
-                iconTint = AppColors.GreenAccent,
-                title = "Sound Alert",
+                iconBg = AppColors.SageBg,
+                iconTint = AppColors.SageAccent,
+                title = "Audio Chime",
                 checked = settings.soundAlertEnabled,
                 onCheckedChange = onSoundChange
             )
         }
 
-        Spacer(modifier = Modifier.height(22.dp))
+        Spacer(modifier = Modifier.height(20.dp))
 
-        // Section 3: Schedule (matching reference screenshot 1)
-        SettingsSectionLabel("Schedule")
+        SettingsSectionLabel("Auto Schedule")
         SettingsCardGroup {
             SettingsValueRow(
                 icon = Icons.Rounded.Schedule,
-                iconBg = AppColors.TimePurpleBg,
-                iconTint = AppColors.PrimaryPurple,
-                title = "Monitoring Schedule",
-                subtitle = "Automatically activate detection on specific days and times",
+                iconBg = AppColors.InfoSkyBg,
+                iconTint = AppColors.InfoSky,
+                title = "Active Hours Schedule",
+                subtitle = "Automatically enable guard on chosen days & times",
                 value = ScheduleEvaluator.formatScheduleSummary(
                     enabled = settings.scheduleEnabled,
                     daysOfWeek = settings.scheduleDays,
@@ -200,10 +197,10 @@ fun SettingsScreen(
             SettingsDivider()
             SettingsValueRow(
                 icon = Icons.Rounded.Bedtime,
-                iconBg = AppColors.HeroLavender,
-                iconTint = AppColors.PrimaryPurple,
-                title = "Night Mode",
-                subtitle = "Pause popups during sleep hours",
+                iconBg = AppColors.HeroTint,
+                iconTint = AppColors.DeepTeal,
+                title = "Night Quiet Hours",
+                subtitle = "Suppress popups while resting at night",
                 value = if (settings.nightModeEnabled) {
                     "${ScheduleEvaluator.formatMinutes(settings.nightStartMinutes)}–${ScheduleEvaluator.formatMinutes(settings.nightEndMinutes)}"
                 } else {
@@ -213,30 +210,29 @@ fun SettingsScreen(
             )
         }
 
-        Spacer(modifier = Modifier.height(22.dp))
+        Spacer(modifier = Modifier.height(20.dp))
 
-        // Section 4: Permissions & Tools
-        SettingsSectionLabel("Permissions & Tools")
+        SettingsSectionLabel("Permissions & Diagnostics")
         SettingsCardGroup {
             SettingsValueRow(
                 icon = Icons.Rounded.CameraAlt,
-                iconBg = AppColors.DistanceBlueBg,
-                iconTint = AppColors.DistanceBlue,
+                iconBg = AppColors.InfoSkyBg,
+                iconTint = AppColors.InfoSky,
                 title = "Front Camera Access",
                 subtitle = "Processed 100% on-device, never recorded",
                 value = if (hasCameraPermission) "Allowed" else "Grant",
-                valueColor = if (hasCameraPermission) AppColors.GreenAccent else AppColors.AlertRed,
+                valueColor = if (hasCameraPermission) AppColors.SageAccent else AppColors.AlertCoral,
                 onClick = onRequestCameraPermission
             )
             SettingsDivider()
             SettingsValueRow(
                 icon = Icons.Rounded.Layers,
-                iconBg = AppColors.TimePurpleBg,
-                iconTint = AppColors.PrimaryPurple,
+                iconBg = AppColors.TealIconBg,
+                iconTint = AppColors.PrimaryTeal,
                 title = "Display Over Other Apps",
-                subtitle = "Shows Too Close popup while using any app",
+                subtitle = "Shows distance popup while using any app",
                 value = if (hasOverlayPermission) "Allowed" else "Enable",
-                valueColor = if (hasOverlayPermission) AppColors.GreenAccent else AppColors.AlertRed,
+                valueColor = if (hasOverlayPermission) AppColors.SageAccent else AppColors.AlertCoral,
                 onClick = onRequestOverlayPermission
             )
             SettingsDivider()
@@ -246,28 +242,28 @@ fun SettingsScreen(
                 iconTint = AppColors.AmberAccent,
                 title = "Status Bar Notification",
                 value = if (hasNotificationPermission) "Allowed" else "Allow",
-                valueColor = if (hasNotificationPermission) AppColors.GreenAccent else AppColors.AlertRed,
+                valueColor = if (hasNotificationPermission) AppColors.SageAccent else AppColors.AlertCoral,
                 onClick = onRequestNotificationPermission
             )
             SettingsDivider()
             SettingsValueRow(
                 icon = Icons.Rounded.Visibility,
-                iconBg = AppColors.HeroLavender,
-                iconTint = AppColors.PrimaryPurple,
-                title = "Preview Alert Popup",
-                subtitle = "Test the floating Too Close reminder",
-                value = "Test",
-                valueColor = AppColors.PrimaryPurple,
+                iconBg = AppColors.HeroTint,
+                iconTint = AppColors.PrimaryTeal,
+                title = "Test Alert Popup",
+                subtitle = "Preview the floating distance warning card",
+                value = "Preview",
+                valueColor = AppColors.PrimaryTeal,
                 onClick = onPreviewAlert
             )
             SettingsDivider()
             SettingsValueRow(
                 icon = Icons.Rounded.DeleteOutline,
-                iconBg = AppColors.AlertRedBg,
-                iconTint = AppColors.AlertRed,
-                title = "Reset Statistics",
-                value = "Clear",
-                valueColor = AppColors.AlertRed,
+                iconBg = AppColors.AlertCoralBg,
+                iconTint = AppColors.AlertCoral,
+                title = "Clear Local History",
+                value = "Reset",
+                valueColor = AppColors.AlertCoral,
                 onClick = { showResetStatsConfirm = true }
             )
         }
@@ -275,20 +271,19 @@ fun SettingsScreen(
         Spacer(modifier = Modifier.height(28.dp))
     }
 
-    // Dialog 1: Alert Distance Slider (20cm - 60cm)
     if (showDistanceDialog) {
         var sliderVal by remember { mutableFloatStateOf(settings.alertDistanceCm.toFloat()) }
         AlertDialog(
             onDismissRequest = { showDistanceDialog = false },
             containerColor = Color.White,
-            title = { Text("Alert Distance", fontWeight = FontWeight.Bold) },
+            title = { Text("Minimum Safe Distance", fontWeight = FontWeight.Bold) },
             text = {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
                         text = "${sliderVal.roundToInt()} cm",
                         fontSize = 34.sp,
                         fontWeight = FontWeight.ExtraBold,
-                        color = AppColors.PrimaryPurple
+                        color = AppColors.PrimaryTeal
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
@@ -303,8 +298,8 @@ fun SettingsScreen(
                         valueRange = 20f..60f,
                         steps = 39,
                         colors = SliderDefaults.colors(
-                            thumbColor = AppColors.PrimaryPurple,
-                            activeTrackColor = AppColors.PrimaryPurple
+                            thumbColor = AppColors.PrimaryTeal,
+                            activeTrackColor = AppColors.PrimaryTeal
                         )
                     )
                     Row(
@@ -312,7 +307,7 @@ fun SettingsScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text("20cm", fontSize = 12.sp, color = AppColors.TextTertiary)
-                        Text("30cm", fontSize = 12.sp, color = AppColors.PrimaryPurple, fontWeight = FontWeight.SemiBold)
+                        Text("30cm", fontSize = 12.sp, color = AppColors.PrimaryTeal, fontWeight = FontWeight.SemiBold)
                         Text("60cm", fontSize = 12.sp, color = AppColors.TextTertiary)
                     }
                 }
@@ -323,7 +318,7 @@ fun SettingsScreen(
                         onAlertDistanceChange(sliderVal.roundToInt())
                         showDistanceDialog = false
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryPurple)
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryTeal)
                 ) { Text("Save") }
             },
             dismissButton = {
@@ -332,12 +327,11 @@ fun SettingsScreen(
         )
     }
 
-    // Dialog 2: Alert Cooldown Picker
     if (showCooldownDialog) {
         val options = listOf(5, 10, 20, 30, 60, 120, 300)
         SingleChoiceDialog(
-            title = "Alert Cooldown",
-            subtitle = "Minimum wait time before showing the next Too Close reminder",
+            title = "Reminder Cooldown",
+            subtitle = "Minimum wait time before showing the next distance reminder",
             options = options.map { it to formatCooldown(it) },
             selectedValue = settings.alertCooldownSec,
             onSelect = {
@@ -348,12 +342,11 @@ fun SettingsScreen(
         )
     }
 
-    // Dialog 3: Popup Duration Picker
     if (showDurationDialog) {
         val options = listOf(3, 5, 10, 0)
         SingleChoiceDialog(
             title = "Popup Duration",
-            subtitle = "How long the warning popup remains visible before auto-dismissing",
+            subtitle = "How long the warning card remains visible before auto-dismissing",
             options = options.map { it to formatPopupDuration(it) },
             selectedValue = settings.popupDurationSec,
             onSelect = {
@@ -364,17 +357,16 @@ fun SettingsScreen(
         )
     }
 
-    // Dialog 4: Camera Calibration at 30cm
     if (showCalibrationDialog) {
         var calibrationMessage by remember { mutableStateOf<String?>(null) }
         AlertDialog(
             onDismissRequest = { showCalibrationDialog = false },
             containerColor = Color.White,
-            title = { Text("30cm Distance Calibration", fontWeight = FontWeight.Bold) },
+            title = { Text("30cm Lens Calibration", fontWeight = FontWeight.Bold) },
             text = {
                 Column {
                     Text(
-                        text = "Hold your phone at roughly 30cm (12 inches / forearm length) while Monitoring is turned ON, then tap Calibrate to tune readings for your front camera.",
+                        text = "Hold your phone at roughly 30cm (12 inches / forearm length) while Distance Guard is ON, then tap Calibrate to tune readings for your front camera.",
                         fontSize = 13.sp,
                         color = AppColors.TextSecondary,
                         lineHeight = 19.sp
@@ -383,22 +375,22 @@ fun SettingsScreen(
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(14.dp),
-                        color = AppColors.HeroLavender
+                        color = AppColors.HeroTint
                     ) {
                         Column(
                             modifier = Modifier.padding(14.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Text(
-                                text = liveState.currentDistanceCm?.let { "Live reading: ${it}cm" }
-                                    ?: "Start Monitoring on Home tab first",
+                                text = liveState.currentDistanceCm?.let { "Live reading: ${it} cm" }
+                                    ?: "Turn on Distance Guard on Home tab first",
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = AppColors.PrimaryPurple
+                                color = AppColors.DeepTeal
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "Current factor: ${String.format("%.2fx", settings.calibrationFactor)}",
+                                text = "Current scale: ${String.format("%.2fx", settings.calibrationFactor)}",
                                 fontSize = 12.sp,
                                 color = AppColors.TextSecondary
                             )
@@ -409,7 +401,7 @@ fun SettingsScreen(
                         Text(
                             text = calibrationMessage!!,
                             fontSize = 13.sp,
-                            color = AppColors.GreenAccent,
+                            color = AppColors.SageAccent,
                             fontWeight = FontWeight.Medium
                         )
                     }
@@ -422,10 +414,10 @@ fun SettingsScreen(
                         calibrationMessage = if (ok) {
                             "Calibrated to 30cm!"
                         } else {
-                            "No face detected yet — turn on Monitoring and look at the screen."
+                            "No face detected yet — enable guard and look at the screen."
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryPurple)
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryTeal)
                 ) { Text("Calibrate at 30cm") }
             },
             dismissButton = {
@@ -440,7 +432,6 @@ fun SettingsScreen(
         )
     }
 
-    // Dialog 5: Monitoring Schedule
     if (showScheduleDialog) {
         ScheduleConfigDialog(
             initialEnabled = settings.scheduleEnabled,
@@ -455,7 +446,6 @@ fun SettingsScreen(
         )
     }
 
-    // Dialog 6: Night Mode Quiet Hours
     if (showNightModeDialog) {
         NightModeDialog(
             initialEnabled = settings.nightModeEnabled,
@@ -469,15 +459,14 @@ fun SettingsScreen(
         )
     }
 
-    // Dialog 7: Confirm Reset Stats
     if (showResetStatsConfirm) {
         AlertDialog(
             onDismissRequest = { showResetStatsConfirm = false },
             containerColor = Color.White,
-            title = { Text("Reset Statistics?", fontWeight = FontWeight.Bold) },
+            title = { Text("Clear Local History?", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    "This clears today's record and 30-day alert history stored on your device.",
+                    "This clears today's summary and 30-day alert history stored on your device.",
                     fontSize = 14.sp,
                     color = AppColors.TextSecondary
                 )
@@ -488,7 +477,7 @@ fun SettingsScreen(
                         onClearStats()
                         showResetStatsConfirm = false
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.AlertRed)
+                    colors = ButtonDefaults.buttonColors(containerColor = AppColors.AlertCoral)
                 ) { Text("Reset") }
             },
             dismissButton = {
@@ -504,8 +493,8 @@ private fun SettingsSectionLabel(title: String) {
         text = title,
         fontSize = 13.sp,
         fontWeight = FontWeight.SemiBold,
-        color = AppColors.TextSecondary,
-        modifier = Modifier.padding(start = 4.dp, bottom = 10.dp)
+        color = AppColors.DeepTeal,
+        modifier = Modifier.padding(start = 4.dp, bottom = 8.dp)
     )
 }
 
@@ -513,7 +502,7 @@ private fun SettingsSectionLabel(title: String) {
 private fun SettingsCardGroup(content: @Composable () -> Unit) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(20.dp),
         color = AppColors.Surface,
         border = BorderStroke(1.dp, AppColors.CardBorder)
     ) {
@@ -540,7 +529,7 @@ private fun SettingsValueRow(
     title: String,
     subtitle: String? = null,
     value: String,
-    valueColor: Color = AppColors.TextTertiary,
+    valueColor: Color = AppColors.TextSecondary,
     onClick: () -> Unit
 ) {
     Row(
@@ -552,8 +541,8 @@ private fun SettingsValueRow(
     ) {
         Box(
             modifier = Modifier
-                .size(42.dp)
-                .clip(RoundedCornerShape(13.dp))
+                .size(40.dp)
+                .clip(RoundedCornerShape(12.dp))
                 .background(iconBg),
             contentAlignment = Alignment.Center
         ) {
@@ -561,7 +550,7 @@ private fun SettingsValueRow(
                 imageVector = icon,
                 contentDescription = title,
                 tint = iconTint,
-                modifier = Modifier.size(21.dp)
+                modifier = Modifier.size(20.dp)
             )
         }
         Spacer(modifier = Modifier.width(14.dp))
@@ -585,9 +574,9 @@ private fun SettingsValueRow(
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = value,
-            fontSize = 14.sp,
+            fontSize = 13.sp,
             color = valueColor,
-            fontWeight = FontWeight.Medium
+            fontWeight = FontWeight.SemiBold
         )
         Spacer(modifier = Modifier.width(2.dp))
         Icon(
@@ -616,8 +605,8 @@ private fun SettingsToggleRow(
     ) {
         Box(
             modifier = Modifier
-                .size(42.dp)
-                .clip(RoundedCornerShape(13.dp))
+                .size(40.dp)
+                .clip(RoundedCornerShape(12.dp))
                 .background(iconBg),
             contentAlignment = Alignment.Center
         ) {
@@ -625,7 +614,7 @@ private fun SettingsToggleRow(
                 imageVector = icon,
                 contentDescription = title,
                 tint = iconTint,
-                modifier = Modifier.size(21.dp)
+                modifier = Modifier.size(20.dp)
             )
         }
         Spacer(modifier = Modifier.width(14.dp))
@@ -641,9 +630,9 @@ private fun SettingsToggleRow(
             onCheckedChange = onCheckedChange,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = Color.White,
-                checkedTrackColor = AppColors.PrimaryPurple,
+                checkedTrackColor = AppColors.PrimaryTeal,
                 uncheckedThumbColor = Color.White,
-                uncheckedTrackColor = Color(0xFFE2E2EC),
+                uncheckedTrackColor = Color(0xFFCEDAD8),
                 uncheckedBorderColor = Color.Transparent
             )
         )
@@ -679,7 +668,7 @@ private fun <T> SingleChoiceDialog(
                         RadioButton(
                             selected = value == selectedValue,
                             onClick = { onSelect(value) },
-                            colors = RadioButtonDefaults.colors(selectedColor = AppColors.PrimaryPurple)
+                            colors = RadioButtonDefaults.colors(selectedColor = AppColors.PrimaryTeal)
                         )
                         Text(label, fontSize = 15.sp, color = AppColors.TextPrimary)
                     }
@@ -709,7 +698,7 @@ private fun ScheduleConfigDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = Color.White,
-        title = { Text("Monitoring Schedule", fontWeight = FontWeight.Bold) },
+        title = { Text("Active Hours Schedule", fontWeight = FontWeight.Bold) },
         text = {
             Column {
                 Row(
@@ -723,7 +712,7 @@ private fun ScheduleConfigDialog(
                         onCheckedChange = { enabled = it },
                         colors = SwitchDefaults.colors(
                             checkedThumbColor = Color.White,
-                            checkedTrackColor = AppColors.PrimaryPurple
+                            checkedTrackColor = AppColors.PrimaryTeal
                         )
                     )
                 }
@@ -740,7 +729,7 @@ private fun ScheduleConfigDialog(
                             modifier = Modifier
                                 .size(34.dp)
                                 .clip(CircleShape)
-                                .background(if (selected) AppColors.PrimaryPurple else AppColors.HeroLavender)
+                                .background(if (selected) AppColors.PrimaryTeal else AppColors.HeroTint)
                                 .clickable {
                                     days = if (selected) days - day else days + day
                                 },
@@ -748,7 +737,7 @@ private fun ScheduleConfigDialog(
                         ) {
                             Text(
                                 text = ScheduleEvaluator.shortDayLabel(day).take(1),
-                                color = if (selected) Color.White else AppColors.PrimaryPurple,
+                                color = if (selected) Color.White else AppColors.DeepTeal,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -767,8 +756,8 @@ private fun ScheduleConfigDialog(
                     valueRange = 0f..23f,
                     steps = 22,
                     colors = SliderDefaults.colors(
-                        thumbColor = AppColors.PrimaryPurple,
-                        activeTrackColor = AppColors.PrimaryPurple
+                        thumbColor = AppColors.PrimaryTeal,
+                        activeTrackColor = AppColors.PrimaryTeal
                     )
                 )
                 Text(
@@ -782,8 +771,8 @@ private fun ScheduleConfigDialog(
                     valueRange = 0f..23f,
                     steps = 22,
                     colors = SliderDefaults.colors(
-                        thumbColor = AppColors.PrimaryPurple,
-                        activeTrackColor = AppColors.PrimaryPurple
+                        thumbColor = AppColors.PrimaryTeal,
+                        activeTrackColor = AppColors.PrimaryTeal
                     )
                 )
             }
@@ -791,7 +780,7 @@ private fun ScheduleConfigDialog(
         confirmButton = {
             Button(
                 onClick = { onSave(enabled, days, startHour * 60, endHour * 60) },
-                colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryPurple)
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryTeal)
             ) { Text("Save") }
         },
         dismissButton = {
@@ -815,7 +804,7 @@ private fun NightModeDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = Color.White,
-        title = { Text("Night Mode Quiet Hours", fontWeight = FontWeight.Bold) },
+        title = { Text("Night Quiet Hours", fontWeight = FontWeight.Bold) },
         text = {
             Column {
                 Row(
@@ -829,7 +818,7 @@ private fun NightModeDialog(
                         onCheckedChange = { enabled = it },
                         colors = SwitchDefaults.colors(
                             checkedThumbColor = Color.White,
-                            checkedTrackColor = AppColors.PrimaryPurple
+                            checkedTrackColor = AppColors.PrimaryTeal
                         )
                     )
                 }
@@ -844,8 +833,8 @@ private fun NightModeDialog(
                     valueRange = 18f..23f,
                     steps = 4,
                     colors = SliderDefaults.colors(
-                        thumbColor = AppColors.PrimaryPurple,
-                        activeTrackColor = AppColors.PrimaryPurple
+                        thumbColor = AppColors.PrimaryTeal,
+                        activeTrackColor = AppColors.PrimaryTeal
                     )
                 )
                 Text(
@@ -858,8 +847,8 @@ private fun NightModeDialog(
                     valueRange = 4f..11f,
                     steps = 6,
                     colors = SliderDefaults.colors(
-                        thumbColor = AppColors.PrimaryPurple,
-                        activeTrackColor = AppColors.PrimaryPurple
+                        thumbColor = AppColors.PrimaryTeal,
+                        activeTrackColor = AppColors.PrimaryTeal
                     )
                 )
             }
@@ -867,7 +856,7 @@ private fun NightModeDialog(
         confirmButton = {
             Button(
                 onClick = { onSave(enabled, startHour * 60, endHour * 60) },
-                colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryPurple)
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryTeal)
             ) { Text("Save") }
         },
         dismissButton = {

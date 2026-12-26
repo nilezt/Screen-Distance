@@ -1,9 +1,9 @@
 <resources>
-    <string name="app_name">Screen Distance</string>
-    <string name="notification_channel_name">Screen Distance Monitoring</string>
-    <string name="notification_channel_desc">Shows live screen distance protection status while monitoring is active</string>
-    <string name="alert_too_close_title">Too close!</string>
-    <string name="alert_too_close_subtitle">Please move away from the screen</string>
-    <string name="alert_action_settings">Settings</string>
-    <string name="alert_action_ok">OK</string>
+    <string name="app_name">ViewSafe</string>
+    <string name="notification_channel_name">ViewSafe Distance Guard</string>
+    <string name="notification_channel_desc">Shows live screen distance protection status while ViewSafe is active</string>
+    <string name="alert_too_close_title">Hold Phone Farther Back</string>
+    <string name="alert_too_close_subtitle">Move the screen to a comfortable viewing distance</string>
+    <string name="alert_action_settings">Adjust</string>
+    <string name="alert_action_ok">Got it</string>
 </resources>

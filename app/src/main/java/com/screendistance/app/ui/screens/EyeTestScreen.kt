@@ -8,9 +8,11 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -25,7 +27,6 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.GridOn
 import androidx.compose.material.icons.rounded.Schedule
-import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -54,7 +55,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.screendistance.app.data.db.EyeTestResultEntity
@@ -87,56 +87,17 @@ fun EyeTestScreen(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
-        // Unlocked Banner (replaces the "PRO Only" paywall in the reference screenshot)
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(18.dp),
-            color = AppColors.HeroLavender,
-            border = BorderStroke(1.dp, AppColors.PrimaryPurple.copy(alpha = 0.25f))
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 15.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Verified,
-                    contentDescription = null,
-                    tint = AppColors.PrimaryPurple,
-                    modifier = Modifier.size(28.dp)
-                )
-                Spacer(modifier = Modifier.width(12.dp))
-                Column {
-                    Text(
-                        text = "Eye Self-Checks Ready",
-                        color = AppColors.PrimaryPurple,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = "All interactive vision self-tests are unlocked offline",
-                        color = AppColors.TextSecondary,
-                        fontSize = 13.sp
-                    )
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(24.dp))
-
         Text(
-            text = "Self-Check",
+            text = "Vision Self-Checks",
             fontSize = 26.sp,
             fontWeight = FontWeight.Bold,
             color = AppColors.TextPrimary
         )
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = "For reference only — not a substitute for professional medical diagnosis",
+            text = "Quick offline screening tools for comfort awareness — not a medical diagnosis.",
             fontSize = 13.sp,
-            color = AppColors.TextTertiary,
+            color = AppColors.TextSecondary,
             lineHeight = 19.sp
         )
 
@@ -144,8 +105,10 @@ fun EyeTestScreen(
 
         EyeTestCard(
             icon = Icons.Rounded.GridOn,
-            title = "Amsler Grid",
-            subtitle = "Self-check for macular issues",
+            accentColor = AppColors.PrimaryTeal,
+            iconBg = AppColors.TealIconBg,
+            title = "Amsler Grid Check",
+            subtitle = "Inspect straightness of central visual field lines",
             latestSummary = latestByType["AMSLER"]?.summary,
             onClick = { activeTest = ActiveEyeTest.AMSLER }
         )
@@ -154,8 +117,10 @@ fun EyeTestScreen(
 
         EyeTestCard(
             icon = Icons.Rounded.WaterDrop,
-            title = "Dry Eye Test",
-            subtitle = "Check your dry eye level",
+            accentColor = AppColors.InfoSky,
+            iconBg = AppColors.InfoSkyBg,
+            title = "Dry Eye Comfort Test",
+            subtitle = "Timed blink comfort check & dryness symptoms",
             latestSummary = latestByType["DRY_EYE"]?.summary,
             onClick = { activeTest = ActiveEyeTest.DRY_EYE }
         )
@@ -164,8 +129,10 @@ fun EyeTestScreen(
 
         EyeTestCard(
             icon = Icons.Rounded.Schedule,
-            title = "Eye Fatigue",
-            subtitle = "Measure accumulated fatigue",
+            accentColor = AppColors.AmberAccent,
+            iconBg = AppColors.AmberBg,
+            title = "Digital Strain Index",
+            subtitle = "Estimate eye fatigue combined with close alerts",
             latestSummary = latestByType["EYE_FATIGUE"]?.summary,
             onClick = { activeTest = ActiveEyeTest.EYE_FATIGUE }
         )
@@ -203,6 +170,8 @@ fun EyeTestScreen(
 @Composable
 private fun EyeTestCard(
     icon: ImageVector,
+    accentColor: Color,
+    iconBg: Color,
     title: String,
     subtitle: String,
     latestSummary: String?,
@@ -219,61 +188,75 @@ private fun EyeTestCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 18.dp),
+                .height(IntrinsicSize.Min),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            // Left color accent bar
             Box(
                 modifier = Modifier
-                    .size(48.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(AppColors.HeroLavender),
-                contentAlignment = Alignment.Center
+                    .width(5.dp)
+                    .fillMaxHeight()
+                    .background(accentColor)
+            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 18.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = title,
-                    tint = AppColors.MascotPurple,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
-            Spacer(modifier = Modifier.width(14.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = AppColors.TextPrimary
-                )
-                Spacer(modifier = Modifier.height(3.dp))
-                Text(
-                    text = subtitle,
-                    fontSize = 13.sp,
-                    color = AppColors.TextSecondary
-                )
-                if (latestSummary != null) {
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Rounded.CheckCircle,
-                            contentDescription = null,
-                            tint = AppColors.GreenAccent,
-                            modifier = Modifier.size(14.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = "Last: $latestSummary",
-                            fontSize = 12.sp,
-                            color = AppColors.GreenAccent,
-                            fontWeight = FontWeight.Medium
-                        )
+                Box(
+                    modifier = Modifier
+                        .size(46.dp)
+                        .clip(RoundedCornerShape(13.dp))
+                        .background(iconBg),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = title,
+                        tint = accentColor,
+                        modifier = Modifier.size(23.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.width(14.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = title,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = AppColors.TextPrimary
+                    )
+                    Spacer(modifier = Modifier.height(3.dp))
+                    Text(
+                        text = subtitle,
+                        fontSize = 13.sp,
+                        color = AppColors.TextSecondary
+                    )
+                    if (latestSummary != null) {
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                imageVector = Icons.Rounded.CheckCircle,
+                                contentDescription = null,
+                                tint = AppColors.SageAccent,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = "Last: $latestSummary",
+                                fontSize = 12.sp,
+                                color = AppColors.SageAccent,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
                     }
                 }
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                    contentDescription = null,
+                    tint = AppColors.TextTertiary
+                )
             }
-            Icon(
-                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                contentDescription = null,
-                tint = AppColors.TextTertiary
-            )
         }
     }
 }
@@ -289,9 +272,7 @@ private fun AmslerGridDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = Color.White,
-        title = {
-            Text("Amsler Grid Self-Check", fontWeight = FontWeight.Bold)
-        },
+        title = { Text("Amsler Grid Check", fontWeight = FontWeight.Bold) },
         text = {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
@@ -321,7 +302,7 @@ private fun AmslerGridDialog(
 
                     markedCells.forEach { (c, r) ->
                         drawRect(
-                            color = AppColors.AlertRed.copy(alpha = 0.28f),
+                            color = AppColors.AlertCoral.copy(alpha = 0.28f),
                             topLeft = Offset(c * cellW, r * cellH),
                             size = Size(cellW, cellH)
                         )
@@ -331,22 +312,21 @@ private fun AmslerGridDialog(
                         val x = i * cellW
                         val y = i * cellH
                         drawLine(
-                            color = Color(0xFF2B2B38),
+                            color = Color(0xFF132A2E),
                             start = Offset(x, 0f),
                             end = Offset(x, size.height),
                             strokeWidth = if (i == 0 || i == gridSize) 2.5f else 1.2f
                         )
                         drawLine(
-                            color = Color(0xFF2B2B38),
+                            color = Color(0xFF132A2E),
                             start = Offset(0f, y),
                             end = Offset(size.width, y),
                             strokeWidth = if (i == 0 || i == gridSize) 2.5f else 1.2f
                         )
                     }
 
-                    // Center fixation dot
                     drawCircle(
-                        color = Color.Black,
+                        color = AppColors.DeepTeal,
                         radius = 5.dp.toPx(),
                         center = Offset(size.width / 2f, size.height / 2f)
                     )
@@ -359,7 +339,7 @@ private fun AmslerGridDialog(
                         "${markedCells.size} distorted area(s) marked — consider an eye exam"
                     },
                     fontSize = 12.sp,
-                    color = if (markedCells.isEmpty()) AppColors.GreenAccent else AppColors.AlertRed,
+                    color = if (markedCells.isEmpty()) AppColors.SageAccent else AppColors.AlertCoral,
                     fontWeight = FontWeight.Medium
                 )
             }
@@ -376,10 +356,8 @@ private fun AmslerGridDialog(
                     }
                     onComplete(score, summary)
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryPurple)
-            ) {
-                Text("Save Result")
-            }
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryTeal)
+            ) { Text("Save Result") }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text("Close") }
@@ -414,7 +392,7 @@ private fun DryEyeTestDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = Color.White,
-        title = { Text("Dry Eye Self-Check", fontWeight = FontWeight.Bold) },
+        title = { Text("Dry Eye Comfort Test", fontWeight = FontWeight.Bold) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(
@@ -426,7 +404,7 @@ private fun DryEyeTestDialog(
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(14.dp),
-                    color = AppColors.HeroLavender
+                    color = AppColors.HeroTint
                 ) {
                     Column(
                         modifier = Modifier.padding(14.dp),
@@ -436,7 +414,7 @@ private fun DryEyeTestDialog(
                             text = "${elapsedSec}s",
                             fontSize = 32.sp,
                             fontWeight = FontWeight.Bold,
-                            color = AppColors.PrimaryPurple
+                            color = AppColors.PrimaryTeal
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -451,7 +429,7 @@ private fun DryEyeTestDialog(
                                         running = true
                                     }
                                 },
-                                colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryPurple)
+                                colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryTeal)
                             ) {
                                 Text(if (running) "I Blinked" else "Start Timer")
                             }
@@ -460,9 +438,7 @@ private fun DryEyeTestDialog(
                                     running = false
                                     elapsedSec = 0
                                     blinkRecorded = false
-                                }) {
-                                    Text("Reset")
-                                }
+                                }) { Text("Reset") }
                             }
                         }
                     }
@@ -487,7 +463,7 @@ private fun DryEyeTestDialog(
                         Checkbox(
                             checked = checked[idx],
                             onCheckedChange = { checked[idx] = it },
-                            colors = CheckboxDefaults.colors(checkedColor = AppColors.PrimaryPurple)
+                            colors = CheckboxDefaults.colors(checkedColor = AppColors.PrimaryTeal)
                         )
                         Text(label, fontSize = 13.sp, color = AppColors.TextPrimary)
                     }
@@ -513,10 +489,8 @@ private fun DryEyeTestDialog(
                     }
                     onComplete(healthScore, level)
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryPurple)
-            ) {
-                Text("Save Result")
-            }
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryTeal)
+            ) { Text("Save Result") }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text("Close") }
@@ -542,11 +516,11 @@ private fun EyeFatigueDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = Color.White,
-        title = { Text("Eye Fatigue Check", fontWeight = FontWeight.Bold) },
+        title = { Text("Digital Strain Index", fontWeight = FontWeight.Bold) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(
-                    text = "Check any symptoms you've noticed today (combines with your $todayAlerts close-distance alert(s)):",
+                    text = "Check any symptoms you've noticed today (factors in your $todayAlerts close-distance alert(s)):",
                     fontSize = 13.sp,
                     color = AppColors.TextSecondary
                 )
@@ -562,7 +536,7 @@ private fun EyeFatigueDialog(
                         Checkbox(
                             checked = checked[idx],
                             onCheckedChange = { checked[idx] = it },
-                            colors = CheckboxDefaults.colors(checkedColor = AppColors.PrimaryPurple)
+                            colors = CheckboxDefaults.colors(checkedColor = AppColors.PrimaryTeal)
                         )
                         Text(q, fontSize = 13.sp, color = AppColors.TextPrimary)
                     }
@@ -576,16 +550,14 @@ private fun EyeFatigueDialog(
                     val alertContribution = (todayAlerts * 3).coerceAtMost(20)
                     val fatigue = (count * 16 + alertContribution).coerceIn(0, 100)
                     val summary = when {
-                        fatigue < 25 -> "Low fatigue ($fatigue%)"
-                        fatigue < 60 -> "Moderate fatigue — take a 20s break ($fatigue%)"
-                        else -> "High fatigue — rest eyes now ($fatigue%)"
+                        fatigue < 25 -> "Low strain ($fatigue%)"
+                        fatigue < 60 -> "Moderate strain — take a 20s break ($fatigue%)"
+                        else -> "High strain — rest eyes now ($fatigue%)"
                     }
                     onComplete(100 - fatigue, summary)
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryPurple)
-            ) {
-                Text("Save Result")
-            }
+                colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryTeal)
+            ) { Text("Save Result") }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text("Close") }
